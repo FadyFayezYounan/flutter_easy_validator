@@ -13,6 +13,7 @@
 - **Custom Validators**: You can easily create your own custom validators by extending the `EasyValidator` class and implementing the validate method.
 - **Composable Validators**: `EasyValidator` allows you to compose multiple validators together using the compose method, enabling complex validation logic.
 - **Custom Error Messages**: Each validator can have a custom error message that will be returned when the validation fails.
+- **Callable Validators**: Validators implement the `call()` method, allowing them to be used directly without explicitly calling `.validate`, resulting in cleaner code.
 
 This package is perfect for any Dart or Flutter developer looking to implement robust data validation in their applications with minimal effort.
 
@@ -26,14 +27,35 @@ import 'package:flutter_easy_validator/flutter_easy_validator.dart';
 
 ## Usage
 
+Validators can be used in two ways:
+
+### 1. Direct Call (Recommended - Cleaner Syntax)
+
+With the new call method functionality, validators can be used directly without explicitly calling `.validate`:
+
 ```dart
     TextFormField(
         decoration: const InputDecoration(
             hintText: 'required validator',
         ),
-        validator: const EasyValidator.required().validate,
+        validator: EasyValidator.required(),
     ),
 ```
+
+### 2. Explicit Validate Method
+
+The traditional approach still works by explicitly calling the `.validate` method:
+
+```dart
+    TextFormField(
+        decoration: const InputDecoration(
+            hintText: 'required validator',
+        ),
+        validator: EasyValidator.required().validate,
+    ),
+```
+
+Both syntaxes are functionally equivalent - choose the one you prefer!
 
 # Available Validators
 
@@ -68,11 +90,24 @@ If any of the composed validators fail, the composed validator will also fail.
 Example usage:
 
 ```dart
+    // Using direct call (cleaner)
     TextFormField(
       decoration: const InputDecoration(
         hintText: 'compose validator',
       ),
-      validator: const EasyValidator.compose([
+      validator: EasyValidator.compose([
+        EasyValidator.required(),
+        EasyValidator.minLength(5),
+        EasyValidator.maxLength(10),
+      ]),
+    )
+
+    // Or using explicit .validate
+    TextFormField(
+      decoration: const InputDecoration(
+        hintText: 'compose validator',
+      ),
+      validator: EasyValidator.compose([
         EasyValidator.required(),
         EasyValidator.minLength(5),
         EasyValidator.maxLength(10),

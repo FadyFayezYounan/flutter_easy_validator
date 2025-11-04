@@ -8,6 +8,15 @@ abstract class EasyValidator {
   /// Validates the given [value] and returns an error message if the value is invalid.
   String? validate(String? value);
 
+  /// Makes the validator callable as a function, delegating to [validate].
+  ///
+  /// This allows validators to be used directly without explicitly calling `.validate`:
+  /// ```dart
+  /// // Before: validator: EasyValidator.required().validate
+  /// // After:  validator: EasyValidator.required()
+  /// ```
+  String? call(String? value) => validate(value);
+
   /// Composes multiple validators into a single validator.
   ///
   /// The [validators] parameter is a list of [EasyValidator] instances that will be composed together.
