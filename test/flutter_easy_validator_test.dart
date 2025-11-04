@@ -748,4 +748,94 @@ void main() {
       },
     );
   });
+
+  group('test call method functionality', () {
+    test('test call method works like validate method - required validator', () {
+      const validator = RequiredValidator('This field is required');
+
+      // Test using call method
+      expect(validator(null), null);
+      expect(validator(''), 'This field is required');
+      expect(validator(' '), 'This field is required');
+      expect(validator('test'), null);
+
+      // Verify call method produces same results as validate
+      expect(validator(''), validator.validate(''));
+      expect(validator('test'), validator.validate('test'));
+    });
+
+    test('test call method works with email validator', () {
+      const validator = EmailValidator('Invalid email');
+
+      expect(validator('test@test.com'), null);
+      expect(validator('invalid'), 'Invalid email');
+      expect(validator('test@'), 'Invalid email');
+
+      // Verify equivalence
+      expect(validator('test@test.com'), validator.validate('test@test.com'));
+    });
+
+    test('test call method works with composed validators', () {
+      const validator = EasyValidator.compose([
+        RequiredValidator('Field is required'),
+        MinLengthValidator(5, 'Min 5 chars'),
+        MaxLengthValidator(10, 'Max 10 chars'),
+      ]);
+
+      // Using call method
+      expect(validator(''), 'Field is required');
+      expect(validator('abc'), 'Min 5 chars');
+      expect(validator('12345'), null);
+      expect(validator('12345678901'), 'Max 10 chars');
+
+      // Verify equivalence with validate
+      expect(validator('12345'), validator.validate('12345'));
+      expect(validator(''), validator.validate(''));
+    });
+
+    test('test call method works with all validator types', () {
+      // MinLength
+      const minLength = MinLengthValidator(3, 'Too short');
+      expect(minLength('ab'), 'Too short');
+      expect(minLength('abc'), null);
+
+      // MaxLength
+      const maxLength = MaxLengthValidator(5, 'Too long');
+      expect(maxLength('123456'), 'Too long');
+      expect(maxLength('12345'), null);
+
+      // EqualLength
+      const equalLength = EqualLengthValidator(4, 'Must be 4 chars');
+      expect(equalLength('abc'), 'Must be 4 chars');
+      expect(equalLength('abcd'), null);
+
+      // StartWith
+      const startWith = StartWithValidator('Hello', errorMessage: 'Must start with Hello');
+      expect(startWith('Hi there'), 'Must start with Hello');
+      expect(startWith('Hello world'), null);
+
+      // Contains
+      const contains = ContainsValidator('test', errorMessage: 'Must contain test');
+      expect(contains('example'), 'Must contain test');
+      expect(contains('this is a test'), null);
+    });
+
+    test('test call method can be used directly as validator callback', () {
+      // Simulating TextFormField validator parameter
+      String? Function(String?) validatorCallback = EasyValidator.required();
+
+      expect(validatorCallback(''), isNotNull);
+      expect(validatorCallback('value'), null);
+
+      // With composition
+      validatorCallback = EasyValidator.compose([
+        EasyValidator.required(),
+        EasyValidator.email(),
+      ]);
+
+      expect(validatorCallback(''), isNotNull);
+      expect(validatorCallback('invalid'), isNotNull);
+      expect(validatorCallback('valid@email.com'), null);
+    });
+  });
 }

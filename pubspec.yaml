@@ -1,14 +1,19 @@
 name: flutter_easy_validator
-description: "package designed to simplify the process of validating strings in your applications."
-version: 0.0.5
-homepage: https://github.com/FadyFayezYounan/flutter_easy_validator.git
+description: A comprehensive Flutter package for string validation with predefined validators, custom validators, composable validation logic, and callable validator objects for cleaner code.
+version: 0.0.6
+repository: https://github.com/FadyFayezYounan/flutter_easy_validator
+issue_tracker: https://github.com/FadyFayezYounan/flutter_easy_validator/issues
+documentation: https://pub.dev/documentation/flutter_easy_validator/latest/
 
 topics:
-  - validation
-  - validation-form
+  - flutter
+  - dart
+  - form-validation
+  - form-validators
+  - input-validation
+  - text-validation
   - validators
-  - form-validations
-  - form-fields
+  - validation
 
 environment:
   sdk: ">=3.2.2 <4.0.0"
